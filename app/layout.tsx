@@ -165,8 +165,8 @@ const SCRIPT_FONT_VARIABLES = [
  */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eeedff" },
-    { media: "(prefers-color-scheme: dark)", color: "#14152a" },
+    { media: "(prefers-color-scheme: light)", color: "#faf6f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#14121d" },
   ],
 };
 

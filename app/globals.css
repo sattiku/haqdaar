@@ -633,14 +633,36 @@ html {
  * one scheme per page so a clerk can be handed a single sheet.
  * ------------------------------------------------------------------------- */
 @media print {
-  :root {
+  /* The dark selectors are repeated because they are more specific than `:root` alone. */
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
     --bg: #ffffff;
     --bg-elevated: #ffffff;
     --surface: #ffffff;
+    --surface-raised: #ffffff;
     --text: #000000;
     --text-muted: #333333;
     --text-faint: #555555;
     --border: #999999;
+    --border-strong: #666666;
+
+    --accent: var(--emerald);
+    --accent-hover: var(--emerald-deep);
+    --accent-fill: var(--emerald);
+    --accent-fill-hover: var(--emerald-deep);
+    --accent-text: #ffffff;
+    --accent-soft: #ffffff;
+    --accent-soft-border: #999999;
+
+    --granted: var(--emerald);
+    --granted-soft: #ffffff;
+    --granted-rail: var(--emerald);
+    --pending: #92500a;
+    --pending-soft: #ffffff;
+    --pending-rail: #92500a;
+    --neutral-soft: #ffffff;
+
     --shadow-sm: none;
     --shadow-md: none;
     --shadow-lg: none;

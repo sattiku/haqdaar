@@ -62,6 +62,41 @@ function Section({
 }
 
 /**
+ * Known toll-free/helpline numbers from the rule files (`pmjay`, `pmsym`). Matching an
+ * explicit list avoids turning amounts, ages, years or longer numbers into phone links.
+ */
+const HELPLINE_PATTERN = /(?<![\d₹])(14555|1800 2676 888)(?!\d)/g;
+
+const HELPLINE_LINK_CLASS =
+  "inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-accent underline underline-offset-4 hover:text-accent-hover";
+
+function linkHelplines(text: string, rtl: boolean): ReactNode {
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(HELPLINE_PATTERN)) {
+    const start = match.index;
+    const number = match[0];
+    if (start > lastIndex) {
+      parts.push(isolateNumbers(text.slice(lastIndex, start), rtl));
+    }
+    parts.push(
+      <a
+        key={`${start}-${number}`}
+        href={`tel:${number.replaceAll(" ", "")}`}
+        dir={rtl ? "ltr" : undefined}
+        className={HELPLINE_LINK_CLASS}
+      >
+        {number}
+      </a>,
+    );
+    lastIndex = start + number.length;
+  }
+  if (lastIndex === 0) return isolateNumbers(text, rtl);
+  if (lastIndex < text.length) parts.push(isolateNumbers(text.slice(lastIndex), rtl));
+  return parts;
+}
+
+/**
  * Renders one scheme's explanation, in the fixed order the task requires: headline,
  * benefit, documents checklist, where to go, why people are rejected, the state top-up
  * note, then the source link(s) with their check date.
@@ -145,7 +180,9 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
         )}
 
         <Section icon={MapPin} label={t(langCode, "results.office")}>
-          <p lang={textLang} className="text-xl leading-relaxed">{show(explanation.whereToGo)}</p>
+          <p lang={textLang} className="text-xl leading-relaxed">
+            {linkHelplines(explanation.whereToGo, rtl)}
+          </p>
         </Section>
 
         {explanation.whyRejected.length > 0 && (
@@ -174,7 +211,9 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
 
         {nextStepAddsSomething && (
           <Section icon={ArrowRightCircle} label={t(langCode, "results.nextStep")}>
-            <p lang={textLang} className="text-xl leading-relaxed">{show(nextStep)}</p>
+            <p lang={textLang} className="text-xl leading-relaxed">
+              {linkHelplines(nextStep, rtl)}
+            </p>
           </Section>
         )}
 

@@ -292,3 +292,44 @@ describe("§13 accessibility of the results page", () => {
     expect(link.className).toMatch(/min-h-11/);
   });
 });
+
+describe("helpline links", () => {
+  it.each([
+    ["en-IN", "Helpline: 14555.", "14555", "tel:14555", null],
+    ["en-IN", "Helpline: 1800 2676 888.", "1800 2676 888", "tel:18002676888", null],
+    ["hi-IN", "हेल्पलाइन: 14555।", "14555", "tel:14555", null],
+    ["ur-IN", "ہیلپ لائن: 1800 2676 888۔", "1800 2676 888", "tel:18002676888", "ltr"],
+  ])("links the helpline in %s (%s)", (langCode, whereToGo, text, href, dir) => {
+    const withPhone = {
+      ...result,
+      explanation: {
+        ...result.explanation,
+        whereToGo,
+        nextStep: `Call ${text} if needed.`,
+      },
+    };
+    render(<SchemeCard result={withPhone} langCode={langCode} />);
+    const links = screen.getAllByRole("link", { name: text });
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link.getAttribute("href")).toBe(href);
+      expect(link.getAttribute("dir")).toBe(dir);
+      expect(link.className).toMatch(/min-h-11/);
+    }
+  });
+
+  it("does not turn amounts, ages, years or longer numbers into phone links", () => {
+    const noPhone = {
+      ...nearMissResult,
+      explanation: {
+        ...nearMissResult.explanation,
+        whereToGo: "Office opened in 2011. Ref 114555, fee ₹14555, age 70.",
+        nextStep: "Bring ₹5,00,000 paper or code 145550.",
+      },
+    };
+    render(<SchemeCard result={noPhone} langCode="en-IN" />);
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute("href")).toBe("https://example.gov.in/pmjay");
+  });
+});

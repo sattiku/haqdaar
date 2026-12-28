@@ -18,20 +18,30 @@ let project: string;
 let packedFiles: string[];
 let installed: typeof import("../index");
 
-const run = (command: string, args: string[], cwd = project) =>
-  execFileSync(command, args, { cwd, encoding: "utf8" });
+const run = (command: string, args: string[], cwd = project, env = process.env) =>
+  execFileSync(command, args, { cwd, encoding: "utf8", env });
+
+const npm = (args: string[], cwd = project) => {
+  // npm exports ~/.npmrc settings as env vars (uppercased on Windows), and npm 11 rejects
+  // npm_config_allow_scripts in project-scoped installs.
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (key.toLowerCase() === "npm_config_allow_scripts") delete env[key];
+  }
+  return run(process.execPath, [process.env.npm_execpath!, ...args], cwd, env);
+};
 
 beforeAll(async () => {
   project = fs.mkdtempSync(path.join(os.tmpdir(), "haqdaar-rules-"));
-  run("npm", ["pack", "--silent", "--pack-destination", project], packageDir);
+  npm(["pack", "--silent", "--pack-destination", project], packageDir);
   const tarball = `haqdaar-rules-${rulesPackage.version}.tgz`;
   packedFiles = run("tar", ["-tzf", tarball])
     .trim()
-    .split("\n")
+    .split(/\r?\n/)
     .map((f) => f.replace(/^package\//, ""));
 
   fs.writeFileSync(path.join(project, "package.json"), '{ "private": true, "type": "module" }');
-  run("npm", ["install", "--silent", "--no-audit", "--no-fund", `./${tarball}`]);
+  npm(["install", "--silent", "--no-audit", "--no-fund", `./${tarball}`]);
   const entry = path.join(project, "node_modules/haqdaar-rules/dist/index.js");
   installed = await import(/* @vite-ignore */ pathToFileURL(entry).href);
 }, 120_000);
@@ -135,7 +145,7 @@ describe("the installed haqdaar-rules package", () => {
 
   it("runs the README example as written", () => {
     const readme = fs.readFileSync(path.join(packageDir, "README.md"), "utf8");
-    const example = readme.match(/```js\n([\s\S]*?)```/)?.[1];
+    const example = readme.match(/```js\r?\n([\s\S]*?)```/)?.[1];
     fs.writeFileSync(path.join(project, "example.js"), example ?? "");
     const output = run(process.execPath, ["example.js"]);
     expect(output).toContain("qualifies: Indira Gandhi National Widow Pension Scheme (IGNWPS)");

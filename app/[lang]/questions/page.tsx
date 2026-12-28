@@ -142,7 +142,7 @@ function NumberField({
 }: {
   autoFocus: boolean;
   value: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, badInput: boolean) => void;
   dir: "ltr" | "rtl";
   /**
    * Shown beside the field, or under it on a phone. Land is the reason this exists: "3" is
@@ -164,7 +164,8 @@ function NumberField({
     if (checkedForEarlyTyping.current) return;
     checkedForEarlyTyping.current = true;
     const typed = inputRef.current?.value ?? "";
-    if (typed !== value) onChange(typed);
+    const badInput = inputRef.current?.validity.badInput ?? false;
+    if (typed !== value || badInput) onChange(typed, badInput);
   }, [value, onChange]);
 
   const field = (
@@ -185,7 +186,9 @@ function NumberField({
       }}
       dir={dir}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      // React can skip onChange when a number input stays "" (e.g. typing or clearing "-").
+      onInput={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
+      onChange={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
       className="min-h-[4.5rem] w-full rounded-[var(--radius-lg)] border border-border bg-surface p-2 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-border-strong focus:border-accent sm:px-5 sm:py-4"
       aria-labelledby="question-label"
     />
@@ -220,6 +223,7 @@ export default function Questionnaire() {
    * committed answer sprang back into the box under the person's cursor.
    */
   const [numberDraft, setNumberDraft] = useState<string | null>(null);
+  const [badNumberInput, setBadNumberInput] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitFailed, setSubmitFailed] = useState(false);
 
@@ -252,7 +256,10 @@ export default function Questionnaire() {
       const index = visited[step - 1];
       if (index === undefined) return; // No answers for this step after a reload.
       // A reload can rewind to question one after the person has started typing there.
-      if (index !== stepIndex) setNumberDraft(null);
+      if (index !== stepIndex) {
+        setNumberDraft(null);
+        setBadNumberInput(false);
+      }
       setStepIndex(index);
     }
     window.addEventListener("popstate", restoreQuestion);
@@ -305,6 +312,7 @@ export default function Questionnaire() {
     const updated = { ...answers, ...patch };
     setAnswers(updated);
     setNumberDraft(null);
+    setBadNumberInput(false);
     const next = nextVisibleIndex(stepIndex, updated);
     if (next !== null) {
       if (stepIndex === 0) window.history.replaceState({ haqdaarStep: 1 }, "");
@@ -326,7 +334,9 @@ export default function Questionnaire() {
     const isInt = field === "ageYears" || field === "householdSize";
     const draft = numberDraft ?? String(answers[field] ?? "");
     const parsedValue = draft.trim() === "" ? NaN : Number(draft);
+    const hasInput = badNumberInput || draft.trim() !== "";
     const valid =
+      !badNumberInput &&
       draft.trim() !== "" &&
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
@@ -347,7 +357,7 @@ export default function Questionnaire() {
         langCode={langCode}
         exitLabel={t(langCode, "nav.exit")}
         validationMessage={
-          draft.trim() !== "" && !valid ? t(langCode, "validation.number") : undefined
+          hasInput && !valid ? t(langCode, "validation.number") : undefined
         }
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
@@ -359,7 +369,10 @@ export default function Questionnaire() {
           key={field}
           autoFocus={stepIndex === 0}
           value={draft}
-          onChange={setNumberDraft}
+          onChange={(next, badInput) => {
+            setNumberDraft(next);
+            setBadNumberInput(badInput);
+          }}
           dir={dir}
           unit={unitKey ? t(langCode, unitKey) : undefined}
           onSubmit={() => {

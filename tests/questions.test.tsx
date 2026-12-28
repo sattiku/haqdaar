@@ -309,6 +309,58 @@ describe("numeric entry", () => {
     expect(age().value).toBe("72");
     expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
+
+  /** Sets `validity.badInput` the way a browser does for unparseable number text like "-" or "60-". */
+  function setBadInput(input: HTMLInputElement, badInput: boolean) {
+    Object.defineProperty(input, "validity", {
+      value: { badInput },
+      configurable: true,
+    });
+  }
+
+  it("shows the number message for badInput such as '-' or '60-' and clears it when fixed or cleared", async () => {
+    render(<Questionnaire />);
+    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
+    const next = () => screen.getByRole("button", { name: "Next" }) as HTMLButtonElement;
+
+    // Empty box shows no message.
+    expect(screen.queryByRole("status")).toBeNull();
+
+    // Typing "-" leaves the input value "" in browsers, so React may only deliver `input`.
+    setBadInput(age, true);
+    fireEvent.input(age);
+    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(next().disabled).toBe(true);
+
+    // Clearing "-" back to an empty box clears the message.
+    setBadInput(age, false);
+    fireEvent.input(age);
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(next().disabled).toBe(true);
+
+    // Typing "60-" sets badInput with value "", then fixing to "60" clears it.
+    fireEvent.change(age, { target: { value: "60" } });
+    expect(screen.queryByRole("status")).toBeNull();
+    setBadInput(age, true);
+    fireEvent.change(age, { target: { value: "" } });
+    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(next().disabled).toBe(true);
+
+    setBadInput(age, false);
+    fireEvent.change(age, { target: { value: "60" } });
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(next().disabled).toBe(false);
+
+    // Moving to the next question and going back from badInput both leave no stale message.
+    fireEvent.click(next());
+    const income = screen.getByLabelText(/household earn in a month/) as HTMLInputElement;
+    expect(screen.queryByRole("status")).toBeNull();
+    setBadInput(income, true);
+    fireEvent.input(income);
+    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    await goBack();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
 });
 
 describe("unreviewed-language label", () => {

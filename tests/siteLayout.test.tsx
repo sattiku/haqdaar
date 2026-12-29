@@ -80,6 +80,19 @@ describe("each page has its own title", () => {
   });
 });
 
+describe("search indexing", () => {
+  it.each(LANGUAGES.map(({ code }) => code))("excludes only the results page for %s", async (code) => {
+    const params = Promise.resolve({ lang: code });
+    expect((await resultsMetadata({ params })).robots).toMatchObject({ index: false });
+    expect((await questionsMetadata({ params })).robots).toBeUndefined();
+    expect((await generateMetadata({ params })).robots).toBeUndefined();
+  });
+
+  it("does not exclude the home page", () => {
+    expect(homeMetadata.robots).toBeUndefined();
+  });
+});
+
 describe("language alternatives for the published questionnaire", () => {
   const expected = Object.fromEntries([
     ...LANGUAGES.map(({ code }) => [

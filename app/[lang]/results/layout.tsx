@@ -10,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return siteMetadata(lang, t(lang, "results.title"));
+  return { ...siteMetadata(lang, t(lang, "results.title")), robots: { index: false } };
 }
 
 export default function ResultsLayout({ children }: { children: ReactNode }) {

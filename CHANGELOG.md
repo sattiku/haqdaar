@@ -11,6 +11,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The farmland question says how to change hectares into acres ([#128], nourddinak).
 - Helpline numbers can be tapped to call them ([#135], staywithduong).
 - A "Start again" link on the results page ([#170], sarthakshetty94).
+- The printed results show the address of the site ([#169], 9jaDevo).
 - A link on every page for reporting a mistake ([#130], nourddinak).
 - Each source link shows the name of the website it leads to ([#148], sarthakshetty94).
 - The scheme names on the home page are also in Hindi ([#80], nourddinak).
@@ -73,6 +74,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - Results print black on white in dark mode ([#48], aaryankasaudhan91-dev), and most cards fit on one sheet ([#55], Pybsama).
 - The date a source was checked can be read when the browser has no month names in that language ([#70], Pybsama).
 - Icons have the right size ([#24], 25mohit), the browser bar has the colour of the page ([#23], prajyotdev530), and the names in the language tiles are centred ([#115], nourddinak).
+- The thin green line at the top of the page is gone ([#192], akaletekoffilevis).
 
 ### For contributors
 
@@ -168,5 +170,7 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#166]: https://github.com/sattiku/haqdaar/pull/166
 [#167]: https://github.com/sattiku/haqdaar/pull/167
 [#168]: https://github.com/sattiku/haqdaar/pull/168
+[#169]: https://github.com/sattiku/haqdaar/pull/169
 [#170]: https://github.com/sattiku/haqdaar/pull/170
 [#172]: https://github.com/sattiku/haqdaar/pull/172
+[#192]: https://github.com/sattiku/haqdaar/pull/192

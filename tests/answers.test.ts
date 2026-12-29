@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { AnswersSchema } from "@/lib/answers";
+import { INDIAN_STATES } from "@/lib/states";
 
 const valid = {
   ageYears: 67,
@@ -45,5 +46,14 @@ describe("AnswersSchema", () => {
     expect(
       AnswersSchema.parse({ ...valid, hasDisability: true, disabilityPercent: 60 }).disabilityPercent,
     ).toBe(60);
+  });
+
+  it("accepts every state code and refuses unknown ones", () => {
+    for (const s of INDIAN_STATES) {
+      expect(AnswersSchema.shape.stateCode.safeParse(s.code).success).toBe(true);
+    }
+    expect(AnswersSchema.shape.stateCode.safeParse("ZZ").success).toBe(false);
+    expect(AnswersSchema.shape.stateCode.safeParse("ka").success).toBe(false);
+    expect(AnswersSchema.shape.stateCode.safeParse("TG").success).toBe(false);
   });
 });

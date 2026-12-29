@@ -8,6 +8,7 @@ import { getLanguage } from "@/lib/languages";
 import { parseNumberText, plainNumberText } from "@/lib/numberText";
 import { AnswersSchema, NUMBER_RANGES, type Answers } from "@/lib/answers";
 import { INDIAN_STATES } from "@/lib/states";
+import type { StateCode } from "@/lib/states";
 import { setPendingResults } from "@/lib/resultsStore";
 import { loadSchemeText } from "@/content/schemes";
 
@@ -565,7 +566,7 @@ export default function Questionnaire() {
               options={INDIAN_STATES.map((s) => ({ value: s.code, label: s.name }))}
               optionsLang="en-IN"
               selected={answers.stateCode}
-              onSelect={(value) => setAnswers((prev) => ({ ...prev, stateCode: value }))}
+              onSelect={(value) => setAnswers((prev) => ({ ...prev, stateCode: value as StateCode }))}
             />
           </div>
         </Question>

@@ -9,7 +9,7 @@
  */
 export type IndianState = { code: string; name: string };
 
-export const INDIAN_STATES: IndianState[] = [
+export const INDIAN_STATES = [
   { code: "AN", name: "Andaman and Nicobar Islands" },
   { code: "AP", name: "Andhra Pradesh" },
   { code: "AR", name: "Arunachal Pradesh" },
@@ -46,4 +46,6 @@ export const INDIAN_STATES: IndianState[] = [
   { code: "UP", name: "Uttar Pradesh" },
   { code: "UK", name: "Uttarakhand" },
   { code: "WB", name: "West Bengal" },
-];
+] as const;
+
+export type StateCode = (typeof INDIAN_STATES)[number]["code"];

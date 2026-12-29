@@ -5,6 +5,7 @@ import type { Answers } from "@/lib/answers";
 import { resultsFor } from "@/lib/explain/results";
 import { schemesForState } from "@/lib/rules/forState";
 import type { Scheme } from "@/lib/rules/types";
+import type { StateCode } from "@/lib/states";
 
 /** All made up. The app sees these in place of the real registry. */
 const { central, delhi, kerala } = vi.hoisted(() => {
@@ -13,7 +14,7 @@ const { central, delhi, kerala } = vi.hoisted(() => {
     benefitHeadline: "₹1 a month", documents: [], office: "Office", commonRejections: [],
     criteria: [], sources: [], stateTopUpPossible: false,
   };
-  const state = (id: string, name: string, stateCode: string): Scheme => ({
+  const state = (id: string, name: string, stateCode: StateCode): Scheme => ({
     ...central, id, name, authority: "state", stateCode,
   });
   return {
@@ -56,7 +57,7 @@ describe("state schemes in the app", () => {
     ["KL", ["central", "kerala"]],
     ["KA", ["central"]],
   ])("gives a person in %s the results for %j", async (stateCode, ids) => {
-    const results = await resultsFor({ ...answers, stateCode }, "en-IN");
+    const results = await resultsFor({ ...answers, stateCode: stateCode as StateCode }, "en-IN");
     expect(results.map((r) => r.schemeId)).toEqual(ids);
   });
 

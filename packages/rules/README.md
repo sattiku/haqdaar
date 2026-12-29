@@ -51,7 +51,7 @@ for (const result of evaluate(answers, schemes)) {
 
 `evaluate` does not check its input, so pass answers through `AnswersSchema` first.
 
-`evaluate` does not look at the state either. `schemesForState` keeps the central schemes and those of the given state. Every scheme is central today, but use it anyway, so that a state scheme added later never reaches people in other states. The state codes are in [`lib/states.ts`](https://github.com/sattiku/haqdaar/blob/main/lib/states.ts). `AnswersSchema` does not check that a code is one of them.
+`evaluate` does not look at the state either. `schemesForState` keeps the central schemes and those of the given state. Every scheme is central today, but use it anyway, so that a state scheme added later never reaches people in other states. The state codes are in [`lib/states.ts`](https://github.com/sattiku/haqdaar/blob/main/lib/states.ts). `AnswersSchema` refuses a code that is not one of them, and TypeScript marks a wrong code in a rule file or a test. Telangana is `TS`.
 
 ## What you get back
 

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { INDIAN_STATES } from "@/lib/states";
+import type { StateCode } from "@/lib/states";
 
 /** The questions with a highest allowed number. The error message names both ends. */
 export const NUMBER_RANGES = {
@@ -18,11 +20,11 @@ export const AnswersSchema = z
     hasDisability: z.boolean(),
     disabilityPercent: z.number().min(disabilityPercent.min).max(disabilityPercent.max).nullable(),
     alreadyReceivesGovernmentPension: z.boolean(),
-    stateCode: z.string().min(2).max(3),
+    stateCode: z.custom<StateCode>((v) => typeof v === "string" && INDIAN_STATES.some((s) => s.code === v)),
   })
   .refine((a) => !a.hasDisability || a.disabilityPercent !== null, {
     message: "disabilityPercent is required when hasDisability is true",
     path: ["disabilityPercent"],
   });
 
-export type Answers = z.infer<typeof AnswersSchema>;
+export type Answers = Omit<z.infer<typeof AnswersSchema>, "stateCode"> & { stateCode: StateCode };

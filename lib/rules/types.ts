@@ -16,6 +16,8 @@ export type Criterion = {
   cannotTell?: string;
 };
 
+import type { StateCode } from "@/lib/states";
+
 export type Source = { url: string; checkedOn: string };
 
 export type Scheme = {
@@ -23,7 +25,7 @@ export type Scheme = {
   name: string;
   authority: "central" | "state";
   /** For a state scheme, always the code of its state from `lib/states.ts`. Never set on a central one. */
-  stateCode?: string;
+  stateCode?: StateCode;
   benefit: string;
   /**
    * A short figure for a badge — "₹300 a month", "₹5 lakh a year". Display only: it is a

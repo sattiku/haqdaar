@@ -99,7 +99,7 @@ If you can't write code, open a ["New scheme"](https://github.com/sattiku/haqdaa
    - If the questionnaire doesn't ask about something, don't guess. Put it in `commonRejections` and explain it in the comment at the top.
    - Set `checkedOn` to the day you opened the page.
 4. **Test both sides of every limit.** In `tests/rules/`, check the last value that passes, the first that fails, and the edges of any "you are close" band. See [ignoaps.test.ts](tests/rules/ignoaps.test.ts).
-5. **Register it** in [`lib/rules/index.ts`](lib/rules/index.ts), then run the checks below. No check compares the written number of schemes, so also update it in [`README.md`](README.md) ("eleven", and the table below it), [`packages/rules/README.md`](packages/rules/README.md) and [`packages/rules/package.json`](packages/rules/package.json) ("11").
+5. **Register it** in [`lib/rules/index.ts`](lib/rules/index.ts), then run the checks below. Also update the written number of schemes in [`README.md`](README.md) ("eleven", and the table below it), [`packages/rules/README.md`](packages/rules/README.md) and [`packages/rules/package.json`](packages/rules/package.json) ("11").
 6. **Update the translations.** If you add or change any English text, the tests ask for the matching line in each file in [`content/schemes/`](content/schemes/). If you don't speak the language, say so in the pull request and a maintainer will help. Until a line matches, the app shows the English.
 
 If a value can't be verified, leave the scheme unregistered and say so in the pull request.
@@ -151,7 +151,7 @@ This project uses a recent Next.js. If something looks unfamiliar, the matching 
 2. Create `content/i18n/<code>.ts` with every key from [`keys.ts`](content/i18n/keys.ts), starting with the same "Native-speaker reviewed: NO" comment as the others. Register it in [`content/i18n/index.ts`](content/i18n/index.ts).
 3. If the script is new, add its Noto Sans font in [`app/SiteLayout.tsx`](app/SiteLayout.tsx) and to `--font-script-stack` in [`app/globals.css`](app/globals.css).
 4. Update the counts in [`tests/languages.test.ts`](tests/languages.test.ts).
-5. Update the written counts, which no test checks:
+5. Update the written counts (`tests/writtenCounts.test.ts` checks them):
    - "Twelve of the thirteen languages" in [`README.md`](README.md), and in English and Hindi in [`content/landing.ts`](content/landing.ts), which people see on the home page
    - the counts and the table of languages in this guide
 

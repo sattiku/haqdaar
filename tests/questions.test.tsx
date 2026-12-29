@@ -352,6 +352,34 @@ describe("accessible choice answers", () => {
     for (const { name } of INDIAN_STATES) expect(screen.getByText(name).lang, name).toBe("en-IN");
   });
 
+  it("reveals the results button on each state choice without submitting or moving focus", () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("No"));
+
+    const submit = screen.getByRole("button", { name: t("en-IN", "nav.submit") });
+    const scroll = vi.fn();
+    submit.scrollIntoView = scroll;
+    const bounds = vi.spyOn(submit, "getBoundingClientRect");
+    bounds.mockReturnValue(new DOMRect(0, window.innerHeight - 2, 300, 56));
+    for (const name of ["Karnataka", "Kerala"]) {
+      const state = screen.getByRole("button", { name });
+      state.focus();
+      fireEvent.click(state);
+      expect(scroll).toHaveBeenCalledWith({ block: "nearest", behavior: "instant" });
+      expect(document.activeElement).toBe(state);
+      expect(state.getAttribute("aria-pressed")).toBe("true");
+      expect(push).not.toHaveBeenCalled();
+      scroll.mockClear();
+    }
+
+    // Even just inside the viewport, the button is already usable.
+    bounds.mockReturnValue(new DOMRect(0, window.innerHeight - 58, 300, 56));
+    fireEvent.click(screen.getByRole("button", { name: "Karnataka" }));
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
   it("exposes new and changed state selections without changing the visible labels", () => {
     render(<Questionnaire />);
     answerLeadingNumericSteps();

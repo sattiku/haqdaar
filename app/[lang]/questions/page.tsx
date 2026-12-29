@@ -272,6 +272,7 @@ export default function Questionnaire() {
   const [numberDraft, setNumberDraft] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitFailed, setSubmitFailed] = useState(false);
+  const stateAction = useRef<HTMLButtonElement>(null);
 
   // History holds only the number shown in the progress bar. Keep the mapping to
   // actual questions here, since the percentage question can be skipped.
@@ -550,6 +551,7 @@ export default function Questionnaire() {
             submitFailed ? t(langCode, "error.generic") : undefined
           }
           validationRole="alert"
+          primaryRef={stateAction}
           primary={{
             label: submitting
               ? t(langCode, "status.loading")
@@ -565,7 +567,16 @@ export default function Questionnaire() {
               options={INDIAN_STATES.map((s) => ({ value: s.code, label: s.name }))}
               optionsLang="en-IN"
               selected={answers.stateCode}
-              onSelect={(value) => setAnswers((prev) => ({ ...prev, stateCode: value }))}
+              onSelect={(value) => {
+                setAnswers((prev) => ({ ...prev, stateCode: value }));
+                const button = stateAction.current;
+                if (!button) return;
+                // Page scroll padding can make even "nearest" move a fully visible button.
+                const { top, bottom } = button.getBoundingClientRect();
+                if (top < 0 || bottom > window.innerHeight) {
+                  button.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+                }
+              }}
             />
           </div>
         </Question>

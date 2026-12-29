@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
-import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode, type Ref } from "react";
 import { pageHref } from "@/lib/config";
 import { t } from "@/content/i18n";
 
@@ -21,6 +21,7 @@ type QuestionProps = {
   exitLabel: string;
   onBack?: () => void;
   primary?: PrimaryAction;
+  primaryRef?: Ref<HTMLButtonElement>;
   notice?: string;
   /** Shown under the control when the answer is not yet usable. Never a bare red border. */
   validationMessage?: string;
@@ -80,6 +81,7 @@ export default function Question({
   exitLabel,
   onBack,
   primary,
+  primaryRef,
   notice,
   validationMessage,
   validationRole = "status",
@@ -189,6 +191,7 @@ export default function Question({
 
           {primary && (
             <button
+              ref={primaryRef}
               type="button"
               onClick={primary.onClick}
               disabled={primary.disabled}

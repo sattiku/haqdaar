@@ -167,3 +167,12 @@ describe("links when the site is not at the root of its domain", () => {
     expect((await import("@/lib/config")).pageHref("/")).toBe("/");
   });
 });
+
+describe("the home page title", () => {
+  it("says what the site does, then names it", () => {
+    expect(homeMetadata.title).toBe(
+      `${HERO.title.en.replace(".", "")} | ${APP_NAME}`,
+    );
+  });
+});
+

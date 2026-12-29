@@ -48,6 +48,7 @@ const scheme: Scheme = {
     "Many states add a top-up on top of this amount — ask your local office what your state pays.",
   documents: [
     "Husband's death registration certificate",
+    "BPL certificate or proof that your household is on the BPL list",
     "Bank or post office account passbook",
     "If your age is in question: birth certificate, school-leaving certificate, or a certificate from your Gram Panchayat",
   ],
@@ -74,6 +75,10 @@ const scheme: Scheme = {
     {
       url: "https://prd.wb.gov.in/services/resources/Notification/05100010.pdf",
       checkedOn: "2026-08-19",
+    },
+    {
+      url: "https://khargone.nic.in/en/scheme/indira-gandhi-national-widow-pension-scheme/",
+      checkedOn: "2026-12-29",
     },
     {
       url: "https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-widow-pension-scheme/",

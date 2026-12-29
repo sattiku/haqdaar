@@ -30,6 +30,12 @@ describe("ignwps", () => {
     expect(scheme.commonRejections.length).toBeGreaterThan(0);
   });
 
+  it("lists the BPL paper in the documents checklist", () => {
+    expect(scheme.documents).toContain(
+      "BPL certificate or proof that your household is on the BPL list",
+    );
+  });
+
   it("qualifies someone who clearly meets every criterion", () => {
     const [d] = evaluate(base, [scheme]);
     expect(d.outcome).toBe("qualifies");

@@ -105,8 +105,8 @@ const translations: Record<string, string> = {
 
   "National Food Security Act (NFSA) ration entitlement":
     "राष्ट्रीय अन्न सुरक्षा कायद्याचे (NFSA) रेशन",
-  "If you hold an Antyodaya (AAY) card, your household gets 35 kg of foodgrain a month. If you hold a Priority Household (PHH) card, you get 5 kg of foodgrain per person a month. Foodgrain is currently free of cost — Maharashtra's state food department reports this runs January 2024 through December 2028 under a central government notification.":
-    "तुमच्याकडे अंत्योदय (AAY) कार्ड असेल, तर तुमच्या कुटुंबाला महिन्याला 35 किलो धान्य मिळते. तुमच्याकडे प्राधान्य (PHH) कार्ड असेल, तर प्रत्येक व्यक्तीमागे महिन्याला 5 किलो धान्य मिळते. सध्या धान्य मोफत आहे — महाराष्ट्राच्या अन्न विभागानुसार, केंद्र सरकारच्या आदेशाने हे जानेवारी 2024 ते डिसेंबर 2028 पर्यंत मोफत राहील.",
+  "If you hold an Antyodaya (AAY) card, your household gets 35 kg of foodgrain a month. If you hold a Priority Household (PHH) card, you get 5 kg of foodgrain per person a month. Foodgrain is currently free of cost — this runs January 2024 through December 2028 under a central government notification.":
+    "तुमच्याकडे अंत्योदय (AAY) कार्ड असेल, तर तुमच्या कुटुंबाला महिन्याला 35 किलो धान्य मिळते. तुमच्याकडे प्राधान्य (PHH) कार्ड असेल, तर प्रत्येक व्यक्तीमागे महिन्याला 5 किलो धान्य मिळते. सध्या धान्य मोफत आहे — केंद्र सरकारच्या आदेशाने हे जानेवारी 2024 ते डिसेंबर 2028 पर्यंत मोफत राहील.",
   "Aadhaar card for all household members":
     "कुटुंबातील सर्वांची आधार कार्डे",
   "Passport-size photo of the head of family":

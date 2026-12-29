@@ -51,4 +51,16 @@ describe("nfsa", () => {
     expect(d.failed).toEqual(["hasNfsaCard"]);
     expect(d.outcome).toBe("near_miss");
   });
+
+  it("does not name Maharashtra in the card text and cites the central PIB source", () => {
+    expect(scheme.benefit).not.toContain("Maharashtra");
+    expect(scheme.benefit).toContain("35 kg");
+    expect(scheme.benefit).toContain("5 kg");
+    expect(scheme.benefit).toContain("January 2024 through December 2028");
+    expect(
+      scheme.sources.some(
+        (s) => s.url === "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1980686",
+      ),
+    ).toBe(true);
+  });
 });

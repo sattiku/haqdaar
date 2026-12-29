@@ -21,7 +21,7 @@ const scheme: Scheme = {
   benefit:
     "If you hold an Antyodaya (AAY) card, your household gets 35 kg of foodgrain a month. " +
     "If you hold a Priority Household (PHH) card, you get 5 kg of foodgrain per person a month. " +
-    "Foodgrain is currently free of cost — Maharashtra's state food department reports this " +
+    "Foodgrain is currently free of cost — this " +
     "runs January 2024 through December 2028 under a central government notification.",
   documents: [
     "Aadhaar card for all household members",
@@ -43,6 +43,7 @@ const scheme: Scheme = {
       url: "https://dfpd.gov.in/WriteReadData/CircularManagement/8e4e0815-9251-40b9-a72e-22ba172aaa84_100%20e-KYC%20and%20Adhaar%20Validation%20Advisory_compressed.pdf",
       checkedOn: "2026-08-19",
     },
+    { url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1980686", checkedOn: "2026-12-29" },
     { url: "https://mahafood.gov.in/en/national-food-security-act-2013/", checkedOn: "2026-08-19" },
     {
       url: "https://fcsca.assam.gov.in/information-services/detail/how-to-apply-for-ration-cards",

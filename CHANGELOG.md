@@ -75,12 +75,14 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The date a source was checked can be read when the browser has no month names in that language ([#70], Pybsama).
 - Icons have the right size ([#24], 25mohit), the browser bar has the colour of the page ([#23], prajyotdev530), and the names in the language tiles are centred ([#115], nourddinak).
 - The thin green line at the top of the page is gone ([#192], akaletekoffilevis).
+- The scroll bars are dark in dark mode ([#209], akaletekoffilevis).
 
 ### For contributors
 
 - New tests for the limits in the rules ([#99], nourddinak), for amounts and dates ([#100], nourddinak), for wrong results ([#114], nourddinak), for helpline links ([#133], nourddinak) and for the written numbers of schemes and languages ([#167], arry043).
 - The tests of the rules package run on Windows ([#97], staywithduong), and the tests pass when the site's folder is set ([#150], sattiku).
 - Gaps in the contributor instructions are filled ([#107], nourddinak), and three outdated notes are corrected ([#172], sapeya-dev).
+- The README of the rules package explains `cannotTell`, the text to show when the answers are not enough to judge a rule ([#210], sapeya-dev).
 - Three messages that the app never showed are removed from the language files ([#106], nourddinak).
 
 ## [0.1.0] - 2026-12-26
@@ -174,3 +176,5 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#170]: https://github.com/sattiku/haqdaar/pull/170
 [#172]: https://github.com/sattiku/haqdaar/pull/172
 [#192]: https://github.com/sattiku/haqdaar/pull/192
+[#209]: https://github.com/sattiku/haqdaar/pull/209
+[#210]: https://github.com/sattiku/haqdaar/pull/210

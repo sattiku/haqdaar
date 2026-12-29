@@ -54,6 +54,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - Each question stays visible and focused on Next and Back ([#50], Orange-Kirk).
 - Scrolling with a mouse wheel no longer changes a typed number ([#51], Pyara-Singh).
 - Text that is not a number gets a message ([#88], staywithduong).
+- The examples in the Bengali, Odia and Assamese questions use the digits 0 to 9, as the other languages do ([#211], akaletekoffilevis).
 - The message for failed results appears only once ([#54], YousufJumani).
 - The results open at the top of the page ([#110], nourddinak).
 - The first question is visible when the phone is held sideways ([#124], nourddinak).
@@ -180,3 +181,4 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#207]: https://github.com/sattiku/haqdaar/pull/207
 [#209]: https://github.com/sattiku/haqdaar/pull/209
 [#210]: https://github.com/sattiku/haqdaar/pull/210
+[#211]: https://github.com/sattiku/haqdaar/pull/211

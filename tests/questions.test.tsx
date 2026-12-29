@@ -247,6 +247,49 @@ describe("questionnaire branching", () => {
 });
 
 describe("accessible choice answers", () => {
+  it("ties the hint text to the answer group on every button question", () => {
+    render(<Questionnaire />);
+    for (const value of ["67", "1000", "0"]) {
+      fireEvent.change(screen.getByRole("textbox"), { target: { value } });
+      fireEvent.click(screen.getByText("Next"));
+    }
+
+    const questions: { name: string; hint: string; answer: string }[] = [
+      {
+        name: t("en-IN", "q.rationCard.label"),
+        hint: t("en-IN", "q.rationCard.example"),
+        answer: t("en-IN", "q.rationCard.antyodaya"),
+      },
+      {
+        name: t("en-IN", "q.marital.label"),
+        hint: t("en-IN", "q.marital.example"),
+        answer: t("en-IN", "q.marital.widowed"),
+      },
+      {
+        name: t("en-IN", "q.disability.label"),
+        hint: t("en-IN", "q.disability.example"),
+        answer: t("en-IN", "nav.no"),
+      },
+      {
+        name: t("en-IN", "q.existingPension.label"),
+        hint: t("en-IN", "q.existingPension.example"),
+        answer: t("en-IN", "nav.no"),
+      },
+      {
+        name: t("en-IN", "q.state.label"),
+        hint: t("en-IN", "q.state.example"),
+        answer: "Karnataka",
+      },
+    ];
+
+    for (const { name, hint, answer } of questions) {
+      const group = screen.getByRole("group", { name });
+      expect(group.getAttribute("aria-describedby")).toBe("question-example");
+      expect(document.getElementById("question-example")?.textContent).toBe(hint);
+      fireEvent.click(within(group).getByRole("button", { name: answer }));
+    }
+  });
+
   it("exposes only the selected answer as pressed after revisiting choice questions", async () => {
     render(<Questionnaire />);
     answerLeadingNumericSteps();

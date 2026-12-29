@@ -25,6 +25,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 
 - Everything runs in the browser, so answers never leave the device. The site is plain files with no server ([#25], sattiku), at [sattiku.github.io/haqdaar](https://sattiku.github.io/haqdaar/) ([#26], sattiku).
 - The questions can be used sooner on a slow phone ([#19], waazy-w), and the home page is a much smaller download ([#134], nourddinak).
+- The title of the home page says what the site does ([#207], wrvnnull).
 - A number that a question does not accept gets a message that says which numbers it does accept ([#127], nourddinak).
 - When the app cannot tell if a rule is met, the PM-SYM and PM-KISAN cards say what to check ([#132], nourddinak).
 - The README says that Haqdaar is not affiliated with Haqdarshak ([#21], waazy-w).
@@ -176,5 +177,6 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#170]: https://github.com/sattiku/haqdaar/pull/170
 [#172]: https://github.com/sattiku/haqdaar/pull/172
 [#192]: https://github.com/sattiku/haqdaar/pull/192
+[#207]: https://github.com/sattiku/haqdaar/pull/207
 [#209]: https://github.com/sattiku/haqdaar/pull/209
 [#210]: https://github.com/sattiku/haqdaar/pull/210

@@ -30,6 +30,7 @@ import { generateMetadata as questionsMetadata } from "@/app/[lang]/questions/la
 import { generateMetadata as resultsMetadata } from "@/app/[lang]/results/layout";
 import { MESSAGES } from "@/content/i18n";
 import { HERO } from "@/content/landing";
+import { APP_NAME } from "@/lib/config";
 import { LANGUAGES } from "@/lib/languages";
 
 const htmlLang = (html: string) => html.match(/^<html lang="([^"]+)"/)?.[1];

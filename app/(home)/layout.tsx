@@ -13,6 +13,7 @@ const site = siteMetadata(LANG_CODE);
 
 export const metadata: Metadata = {
   ...site,
+  title: `${HERO.title.en.replace(".", "")} | ${APP_NAME}`,
   // A shared link shows Hindi, then English, like the page itself.
   openGraph: {
     ...site.openGraph,

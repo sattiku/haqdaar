@@ -202,8 +202,8 @@ export function siteMetadata(langCode: string, pageTitle?: string): Metadata {
  *
  * Only a root layout may render `<html>`, and one above `[lang]` could not know the language, so
  * a screen reader would read twelve languages with an English voice. The home page and `[lang]`
- * are therefore separate root layouts that both render this. `dir` stays on the inner wrappers,
- * which already have it.
+ * are therefore separate root layouts that both render this. `dir` is set here so the header and
+ * skip link follow right-to-left Urdu too; the inner wrappers keep theirs.
  */
 export default function SiteLayout({
   langCode,
@@ -215,6 +215,7 @@ export default function SiteLayout({
   return (
     <html
       lang={getLanguage(langCode).code}
+      dir={getLanguage(langCode).rtl ? "rtl" : "ltr"}
       // Leave room for the sticky header above and the keyboard focus ring below.
       className={`${SCRIPT_FONT_VARIABLES} h-full scroll-pt-28 scroll-pb-2 antialiased sm:scroll-pt-36`}
       // The pre-paint script below adds `data-theme` to this element before

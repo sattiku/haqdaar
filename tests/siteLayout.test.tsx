@@ -34,6 +34,7 @@ import { APP_NAME } from "@/lib/config";
 import { LANGUAGES } from "@/lib/languages";
 
 const htmlLang = (html: string) => html.match(/^<html lang="([^"]+)"/)?.[1];
+const htmlDir = (html: string) => html.match(/^<html[^>]* dir="([^"]+)"/)?.[1];
 
 /** A wrong `lang` makes a screen reader read the page with the wrong voice. */
 describe("each page is announced in the language it shows", () => {
@@ -46,6 +47,7 @@ describe("each page is announced in the language it shows", () => {
     const params = Promise.resolve({ lang: code });
     const html = renderToStaticMarkup(await LanguageLayout({ params, children: "page" }));
     expect(htmlLang(html)).toBe(code);
+    expect(htmlDir(html)).toBe(code === "ur-IN" ? "rtl" : "ltr");
     expect(html).toContain(MESSAGES[code]["footer.notGovernment"]);
     // The page starts with the skip link, in the page's language.
     const skipLink = new DOMParser().parseFromString(html, "text/html").querySelector("a");
@@ -61,7 +63,9 @@ describe("each page is announced in the language it shows", () => {
   });
 
   it("announces the picker as English, since it shows all thirteen scripts at once", () => {
-    expect(htmlLang(renderToStaticMarkup(HomeLayout({ children: "page" })))).toBe("en-IN");
+    const html = renderToStaticMarkup(HomeLayout({ children: "page" }));
+    expect(htmlLang(html)).toBe("en-IN");
+    expect(htmlDir(html)).toBe("ltr");
     expect(homeMetadata.description).toBe(MESSAGES["en-IN"]["app.tagline"]);
   });
 

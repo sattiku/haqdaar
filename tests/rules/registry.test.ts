@@ -38,6 +38,28 @@ describe("scheme registry", () => {
     }
   });
 
+  it("links every scheme only to official websites", () => {
+    // Check the website itself, not the whole address: a link such as
+    // https://pmkisan.gov.in.example.com/faq or https://example.com/?from=nsap.nic.in
+    // only looks official. PFRDA is included because it officially runs Atal Pension Yojana.
+    const official = /(^|\.)((gov|nic)\.in|pfrda\.org\.in)$/;
+    for (const s of SCHEMES) {
+      for (const { url } of s.sources) {
+        let parsed: URL;
+        try {
+          parsed = new URL(url);
+        } catch {
+          expect.fail(`${s.id}: ${url} is not a valid URL`);
+        }
+        expect(parsed.protocol, `${s.id}: ${url} is not https`).toBe("https:");
+        expect(
+          official.test(parsed.hostname),
+          `${s.id}: ${url} is not an official website`,
+        ).toBe(true);
+      }
+    }
+  });
+
   it("gives every state scheme a known state code, and no central scheme one", () => {
     const codes = INDIAN_STATES.map((s) => s.code);
     for (const s of SCHEMES) {

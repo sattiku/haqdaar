@@ -120,11 +120,11 @@ export default function ResultsPage() {
   return (
     <div dir={dir} className="frame wrap-anywhere px-2 py-10 sm:px-8">
       {/*
-        Two columns from `lg` up. The title, the print action and the standing disclaimer
-        are the page's fixed furniture and stay in view in a sticky rail; the cards — the
-        part a person actually reads and scrolls through — get the column beside it.
+        Two columns from `lg` up. The title and the action buttons stay in view in a
+        sticky rail; the standing disclaimer, unreviewed notice and cards sit in the
+        column beside it, so the sticky rail stays shorter than a small laptop screen.
         Below `lg` it is one column in the same source order, so a phone reader meets the
-        title, then the print button, then the results.
+        title, then the buttons, then the notes, then the results.
       */}
       <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -146,46 +146,42 @@ export default function ResultsPage() {
               {t(langCode, "nav.exit")}
             </Link>
           </div>
-
-          <p className="mt-8 border-t border-border pt-6 text-base leading-relaxed text-text-muted">
-            {t(langCode, "results.disclaimer")}{" "}
-            <span dir="ltr" className="hidden print:inline">{SITE_URL}</span>
-          </p>
-
-          {!language.nativeSpeakerReviewed && (
-            <p className="mt-4 text-base leading-relaxed text-text-faint">
-              {t(langCode, "language.unreviewed")}
-            </p>
-          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-12">
+          <div className="border-t border-border pt-6 lg:border-t-0 lg:pt-0">
+            <p className="text-base leading-relaxed text-text-muted">
+              {t(langCode, "results.disclaimer")}{" "}
+              <span dir="ltr" className="hidden print:inline">{SITE_URL}</span>
+            </p>
+
+            {!language.nativeSpeakerReviewed && (
+              <p className="mt-4 text-base leading-relaxed text-text-faint">
+                {t(langCode, "language.unreviewed")}
+              </p>
+            )}
+          </div>
+
           {GROUPS.map((group) => {
             const items = pending.results.filter((r) => r.outcome === group.outcome);
             if (items.length === 0) return null;
+
             return (
-              <section key={group.outcome}>
-                {/*
-                  The count sits beside the heading rather than inside it, so the heading's
-                  own text is exactly the translated sentence and nothing else — it is read
-                  out that way, and matched that way by the tests.
-                */}
-                <div
-                  className={`mb-6 flex items-center gap-2 border-s-4 ps-2 sm:gap-3 sm:ps-4 ${GROUP_RAIL[group.outcome]}`}
-                >
-                  <h2 className="font-display text-2xl font-extrabold leading-tight text-text">
+              <section key={group.outcome} aria-labelledby={`heading-${group.outcome}`}>
+                <div className={`mb-6 flex items-baseline gap-3 border-l-4 pl-4 rtl:border-l-0 rtl:border-r-4 rtl:pl-0 rtl:pr-4 ${GROUP_RAIL[group.outcome]}`}>
+                  <h2
+                    id={`heading-${group.outcome}`}
+                    className="font-display text-2xl font-bold text-text"
+                  >
                     {t(langCode, group.headingKey)}
                   </h2>
-                  <span
-                    aria-hidden="true"
-                    className={`ms-auto grid size-9 shrink-0 place-items-center rounded-full font-display text-lg font-extrabold leading-none tabular-nums ${GROUP_BADGE[group.outcome]}`}
-                  >
+                  <span className={`rounded-full px-3 py-0.5 text-base font-bold tabular-nums ${GROUP_BADGE[group.outcome]}`}>
                     {items.length}
                   </span>
                 </div>
-                <div className="flex flex-col gap-6">
-                  {items.map((item) => (
-                    <SchemeCard key={item.schemeId} result={item} langCode={langCode} />
+                <div className="flex flex-col gap-5">
+                  {items.map((r) => (
+                    <SchemeCard key={r.id} result={r} langCode={langCode} />
                   ))}
                 </div>
               </section>

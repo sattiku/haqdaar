@@ -39,3 +39,46 @@ it.each([":root", ':root:not([data-theme="light"])', ':root[data-theme="dark"]']
     }
   },
 );
+
+/** The body of the first CSS rule opening with `selector` inside `source`. */
+function rule(source: string, selector: string): string {
+  const start = source.indexOf(`${selector} {`);
+  expect(start, `no "${selector}" rule`).toBeGreaterThan(-1);
+  return source.slice(start, source.indexOf("}", start));
+}
+
+function borderColour(theme: string, declaration: string | undefined): string {
+  expect(declaration, "border colour").toBeTruthy();
+  const reference = declaration!.match(/^var\((--[\w-]+)\)$/)?.[1];
+  return reference ? colour(theme, reference) : declaration!;
+}
+
+const hoverBlocks = [...css.matchAll(/@media\s*\(hover:\s*hover\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g)]
+  .map((match) => match[1])
+  .join("\n");
+
+// .pop:hover swaps to a decorative border, so .btn-secondary needs an accessible one in both states.
+it.each([":root", ':root:not([data-theme="light"])', ':root[data-theme="dark"]'])(
+  "keeps secondary button outlines at 3:1 or more, including on hover, in %s",
+  (theme) => {
+    const base = rule(css, ".btn-secondary").match(
+      /\bborder:\s*[^;]*\s(var\(--[\w-]+\)|#[0-9a-f]{3,8})\s*;/i,
+    )?.[1];
+    const hover = rule(hoverBlocks, ".btn-secondary.pop:hover")
+      .match(/\bborder-color:\s*([^;]+);/)?.[1]
+      ?.trim();
+
+    for (const [state, declaration] of [
+      [".btn-secondary", base],
+      [".btn-secondary.pop:hover", hover],
+    ]) {
+      const outline = borderColour(theme, declaration);
+      for (const background of ["--surface", "--bg"]) {
+        expect(
+          contrast(outline, colour(theme, background)),
+          `${state} border (${declaration}) on ${background}`,
+        ).toBeGreaterThanOrEqual(3);
+      }
+    }
+  },
+);

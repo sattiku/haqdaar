@@ -88,6 +88,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - Icons have the right size ([#24], 25mohit), the browser bar has the colour of the page ([#23], prajyotdev530), and the names in the language tiles are centred ([#115], nourddinak).
 - The thin green line at the top of the page is gone ([#192], akaletekoffilevis).
 - The scroll bars are dark in dark mode ([#209], akaletekoffilevis).
+- On phones, the colour of the browser bar follows the dark mode button, also after a reload and on the next page ([#171], ayushxwork).
 
 ### For contributors
 
@@ -101,6 +102,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - A research note says how older people apply for free aids under Rashtriya Vayoshri Yojana (RVY), and which income rules conflict. The scheme is not added to the app ([#228], SHOOP111).
 - The tests refuse source links that only look official ([#234], shubham17290).
 - A test checks that the example in the README really runs ([#235], DonFazen).
+- New tests catch nine mistakes that no test caught before ([#241], DonFazen).
 
 ## [0.1.0] - 2026-12-26
 
@@ -191,6 +193,7 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#168]: https://github.com/sattiku/haqdaar/pull/168
 [#169]: https://github.com/sattiku/haqdaar/pull/169
 [#170]: https://github.com/sattiku/haqdaar/pull/170
+[#171]: https://github.com/sattiku/haqdaar/pull/171
 [#172]: https://github.com/sattiku/haqdaar/pull/172
 [#192]: https://github.com/sattiku/haqdaar/pull/192
 [#207]: https://github.com/sattiku/haqdaar/pull/207
@@ -212,3 +215,4 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#236]: https://github.com/sattiku/haqdaar/pull/236
 [#237]: https://github.com/sattiku/haqdaar/pull/237
 [#238]: https://github.com/sattiku/haqdaar/pull/238
+[#241]: https://github.com/sattiku/haqdaar/pull/241

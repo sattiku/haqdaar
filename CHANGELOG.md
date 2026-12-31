@@ -8,6 +8,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 
 - Scheme details in Telugu and Hindi ([#17], waazy-w), and in Urdu, Bengali, Marathi and Tamil ([#22], waazy-w). They are computer translations that no fluent speaker has reviewed yet.
 - Numbers can be typed in local digits, such as ৬৭ ([#131], nourddinak).
+- The number boxes accept ₹2000, 2000/- and 60% ([#238], Tushar7777op).
 - The farmland question says how to change hectares into acres ([#128], nourddinak).
 - Helpline numbers can be tapped to call them ([#135], staywithduong).
 - A "Start again" link on the results page ([#170], sarthakshetty94).
@@ -30,6 +31,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - A number that a question does not accept gets a message that says which numbers it does accept ([#127], nourddinak).
 - When the app cannot tell if a rule is met, the PM-SYM and PM-KISAN cards say what to check ([#132], nourddinak).
 - The README says that Haqdaar is not affiliated with Haqdarshak ([#21], waazy-w).
+- Printed results give only the names of the schemes that do not apply, which saves paper ([#237], 9jaDevo).
 
 ### Removed
 
@@ -73,6 +75,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The hint on questions with answer buttons is connected to the answers for screen readers ([#214], ariomen9670-create).
 - The "Skip to content" link is in the language of the page ([#108], nourddinak).
 - The outlines of answer buttons and number boxes are easier to see ([#103], nourddinak).
+- The outlines of the "Print this list" and "Start again" buttons are easier to see ([#236], Preet1307).
 - The main buttons and the progress bar can be seen in high contrast mode ([#216], jahnvi-sharma1526).
 - The header fits on a phone when the text size is large ([#116], nourddinak).
 
@@ -94,6 +97,10 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The README of the rules package explains `cannotTell`, the text to show when the answers are not enough to judge a rule ([#210], sapeya-dev).
 - TypeScript knows the functions of Node 24, the version the project uses ([#217], akaletekoffilevis).
 - Three messages that the app never showed are removed from the language files ([#106], nourddinak).
+- The tests fail when a link between the project's documents is broken ([#227], DonFazen).
+- A research note says how older people apply for free aids under Rashtriya Vayoshri Yojana (RVY), and which income rules conflict. The scheme is not added to the app ([#228], SHOOP111).
+- The tests refuse source links that only look official ([#234], shubham17290).
+- A test checks that the example in the README really runs ([#235], DonFazen).
 
 ## [0.1.0] - 2026-12-26
 
@@ -198,3 +205,10 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#221]: https://github.com/sattiku/haqdaar/pull/221
 [#222]: https://github.com/sattiku/haqdaar/pull/222
 [#224]: https://github.com/sattiku/haqdaar/pull/224
+[#227]: https://github.com/sattiku/haqdaar/pull/227
+[#228]: https://github.com/sattiku/haqdaar/pull/228
+[#234]: https://github.com/sattiku/haqdaar/pull/234
+[#235]: https://github.com/sattiku/haqdaar/pull/235
+[#236]: https://github.com/sattiku/haqdaar/pull/236
+[#237]: https://github.com/sattiku/haqdaar/pull/237
+[#238]: https://github.com/sattiku/haqdaar/pull/238

@@ -164,6 +164,8 @@ npm run test:watch                    # again after each change
 
 To look at the built site, run `python3 -m http.server -d out`.
 
+CI does not run `npm run sources:old`. Run it when reviewing sources to list official sources checked more than 6 months ago, oldest first (warning only; pass `-- --months <1-9999>` to change the threshold).
+
 On Windows the npm commands are the same. All five checks [have passed on Windows 11](https://github.com/sattiku/haqdaar/pull/97), but CI runs only on Linux.
 
 Read [docs/architecture.md](docs/architecture.md) first. A few rules don't bend:

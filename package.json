@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:rules": "vitest run --config packages/rules/vitest.config.ts",
     "test:watch": "vitest",
+    "sources:old": "node scripts/old-sources.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

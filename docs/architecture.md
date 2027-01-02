@@ -81,7 +81,10 @@ Every number, every document requirement, and every office in a rule file has to
 back to an official source in that scheme's `sources` array, and every source carries a
 `checkedOn` date recording when it was actually verified. This is enforced, not just a
 convention: `tests/rules/registry.test.ts` requires every scheme to have at least one
-source and rejects a stale `checkedOn` date, and each scheme's own test file asserts its
+source and checks that each `checkedOn` date is a real calendar day no earlier than
+`2026-08-01` and not in the future (it does not fail as time passes). Maintainers can run
+`npm run sources:old` to list sources older than six months (oldest first) as a warning
+without breaking pull requests. Each scheme's own test file also asserts its
 source URLs are official: a `.gov.in`/`.nic.in` address, or `pfrda.org.in`, the statutory
 regulator that runs APY.
 

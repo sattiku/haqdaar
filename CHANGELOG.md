@@ -66,6 +66,9 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The button for the results comes into view after choosing a state ([#224], slx202).
 - The three steps on the home page can be read when scripts fail to load ([#104], nourddinak).
 - Search engines no longer list the results pages, which are empty without answers ([#168], samdroz).
+- With JavaScript turned off, the questions and results pages show a notice that says to turn it on ([#242], chiragdhunna).
+- The message about a page that has not loaded fully also appears, after about a minute, when a script never answers ([#245], ariomen9670-create).
+- Back on the results page opens the last question with the answers still there. They are kept in memory only ([#249], DonFazen).
 
 #### Accessibility
 
@@ -78,6 +81,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The outlines of the "Print this list" and "Start again" buttons are easier to see ([#236], Preet1307).
 - The main buttons and the progress bar can be seen in high contrast mode ([#216], jahnvi-sharma1526).
 - The header fits on a phone when the text size is large ([#116], nourddinak).
+- The list of states is one Tab stop, and the arrow keys, Home, End and letters move through it ([#246], ariomen9670-create).
 
 #### Urdu, printing and appearance
 
@@ -103,6 +107,7 @@ What changed in Haqdaar, newest first. The format follows [Keep a Changelog](htt
 - The tests refuse source links that only look official ([#234], shubham17290).
 - A test checks that the example in the README really runs ([#235], DonFazen).
 - New tests catch nine mistakes that no test caught before ([#241], DonFazen).
+- A research note says how Maharashtra pays the Shravanbal pension, and where its income rules disagree. The scheme is not added to the app ([#248], SHOOP111).
 
 ## [0.1.0] - 2026-12-26
 
@@ -216,3 +221,8 @@ The [release notes](https://github.com/sattiku/haqdaar/releases/tag/v0.1.0) also
 [#237]: https://github.com/sattiku/haqdaar/pull/237
 [#238]: https://github.com/sattiku/haqdaar/pull/238
 [#241]: https://github.com/sattiku/haqdaar/pull/241
+[#242]: https://github.com/sattiku/haqdaar/pull/242
+[#245]: https://github.com/sattiku/haqdaar/pull/245
+[#246]: https://github.com/sattiku/haqdaar/pull/246
+[#248]: https://github.com/sattiku/haqdaar/pull/248
+[#249]: https://github.com/sattiku/haqdaar/pull/249

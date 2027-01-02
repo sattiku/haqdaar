@@ -145,6 +145,15 @@ describe("SchemeCard", () => {
     }
   });
 
+  it("keeps the source label and hostname in one span so the space shows", () => {
+    render(<SchemeCard result={result} langCode="en-IN" />);
+    const link = screen.getByRole("link", { name: /Government page for this/ });
+    const span = link.querySelector("span");
+    expect(span).not.toBeNull();
+    expect(span?.querySelector("bdi")).not.toBeNull();
+    expect(span?.textContent).toMatch(/Government page for this/);
+  });
+
   it.each([
     ["kn-IN", "en-IN"], // no scheme translation, so the text is still English
     ["ta-IN", undefined],

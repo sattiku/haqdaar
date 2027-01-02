@@ -1,10 +1,5 @@
 import { z } from "zod";
-
-/** The questions with a highest allowed number. The error message names both ends. */
-export const NUMBER_RANGES = {
-  ageYears: { min: 0, max: 120 },
-  disabilityPercent: { min: 0, max: 100 },
-} as const;
+import { NUMBER_RANGES } from "@/lib/numberRanges";
 
 const { ageYears, disabilityPercent } = NUMBER_RANGES;
 

@@ -6,6 +6,9 @@ import type { SchemeResult } from "@/lib/resultsStore";
 import { SCHEMES } from "@/lib/rules";
 import { schemesForState } from "@/lib/rules/forState";
 
+/** The questions page gets it from here, so that zod arrives with the rules. */
+export { AnswersSchema } from "@/lib/answers";
+
 const ORDER = { qualifies: 0, near_miss: 1, not_eligible: 2 } as const;
 
 /**

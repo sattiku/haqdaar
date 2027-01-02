@@ -31,6 +31,7 @@ afterEach(() => {
 
 import MainContent from "@/components/MainContent";
 import Questionnaire from "@/app/[lang]/questions/page";
+import { AnswersSchema } from "@/lib/answers";
 import { finishedAnswers, keepFinishedAnswers, takePendingResults } from "@/lib/resultsStore";
 import { resultsFor } from "@/lib/explain/results";
 import { SCHEME_TRANSLATIONS } from "@/content/schemes";
@@ -255,6 +256,20 @@ describe("questionnaire branching", () => {
     fireEvent.click(screen.getByText("Show what I can get"));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
     expect(screen.queryByText(message)).toBeNull();
+  });
+
+  it("gives no results when the answers fail the last check", async () => {
+    vi.spyOn(AnswersSchema, "parse").mockImplementation(() => {
+      throw new Error("not valid");
+    });
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    finish();
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Something went wrong. Please try again.",
+    );
+    expect(takePendingResults()).toBeNull();
+    expect(push).not.toHaveBeenCalled();
   });
 });
 
@@ -978,6 +993,29 @@ describe("the message for a number that is not allowed", () => {
     type("40.5");
     expect(screen.queryByRole("status")).toBeNull();
     expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("takes the lowest and the highest number of each question", () => {
+    const accepts = (value: string) => {
+      type(value);
+      expect(screen.queryByRole("status"), value).toBeNull();
+      expect((screen.getByText("Next") as HTMLButtonElement).disabled, value).toBe(false);
+    };
+    render(<Questionnaire />);
+    accepts("120");
+    accepts("0");
+    next("67");
+    accepts("99999999");
+    accepts("0");
+    next("1000");
+    accepts("2.5");
+    accepts("0");
+    next("0");
+    fireEvent.click(screen.getByText("Antyodaya (AAY)"));
+    fireEvent.click(screen.getByText("Widowed"));
+    fireEvent.click(screen.getByText("Yes"));
+    accepts("100");
+    accepts("0");
   });
 });
 

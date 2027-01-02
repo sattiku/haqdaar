@@ -6,7 +6,8 @@ import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
 import { parseNumberText, plainNumberText } from "@/lib/numberText";
-import { AnswersSchema, NUMBER_RANGES, type Answers } from "@/lib/answers";
+import type { Answers } from "@/lib/answers";
+import { NUMBER_RANGES } from "@/lib/numberRanges";
 import { INDIAN_STATES } from "@/lib/states";
 import { finishedAnswers, keepFinishedAnswers, setPendingResults } from "@/lib/resultsStore";
 import { loadSchemeText } from "@/content/schemes";
@@ -40,8 +41,8 @@ function ignoreDoubleTap() {
 }
 
 /**
- * The rules and scheme texts, kept out of the page's own JavaScript so that the first question
- * works sooner on a slow phone.
+ * The rules, the scheme texts and the check of the answers (with zod), kept out of the page's own
+ * JavaScript so that the first question works sooner on a slow phone.
  */
 const loadRules = () => import("@/lib/explain/results");
 
@@ -92,10 +93,6 @@ const STEP_IDS = [
 ] as const;
 
 type StepId = (typeof STEP_IDS)[number];
-
-// In zod 4, `.refine()` on a ZodObject still returns a ZodObject, so `.shape` is available
-// directly. (In zod 3 this needed `.innerType()`, which no longer exists.)
-const FIELD_SHAPE = AnswersSchema.shape;
 
 /**
  * The person's position among the steps they will actually see. `disabilityPercent` is
@@ -422,19 +419,15 @@ export default function Questionnaire() {
         };
 
   async function submit(finalAnswers: PartialAnswers) {
-    const parsed = AnswersSchema.safeParse(finalAnswers);
-    if (!parsed.success) {
-      setSubmitFailed(true);
-      return;
-    }
     setSubmitting(true);
     setSubmitFailed(false);
     try {
       if (!navigator.onLine && !hasResultsPage()) {
         throw new Error("offline, and the results page is not here");
       }
-      const { resultsFor } = await loadRules();
-      setPendingResults({ results: await resultsFor(parsed.data, langCode), langCode });
+      const { AnswersSchema, resultsFor } = await loadRules();
+      const checked = AnswersSchema.parse(finalAnswers);
+      setPendingResults({ results: await resultsFor(checked, langCode), langCode });
       keepFinishedAnswers({ answers: finalAnswers, visited });
       router.push(`/${langCode}/results/`);
     } catch {
@@ -470,12 +463,13 @@ export default function Questionnaire() {
     const draft = numberDraft ?? String(answers[field] ?? "");
     const parsedValue = parseNumberText(draft);
     const hasInput = draft.trim() !== "";
+    const range = field in NUMBER_RANGES ? NUMBER_RANGES[field as keyof typeof NUMBER_RANGES] : null;
     const valid =
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
-      FIELD_SHAPE[field].safeParse(parsedValue).success;
+      parsedValue >= (range?.min ?? 0) &&
+      (!range || parsedValue <= range.max);
     const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
-    const range = field in NUMBER_RANGES ? NUMBER_RANGES[field as keyof typeof NUMBER_RANGES] : null;
     const problem = range
       ? t(langCode, isInt ? "validation.range" : "validation.decimalRange")
           .replace("{min}", String(range.min))
